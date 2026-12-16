@@ -1,7 +1,7 @@
 # NetHide
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bmax121/KernelPatch/main/doc/logo.png" width="90" alt="KernelPatch Logo"/>
+  <img src="https://imgur.com/a/k84bXLD"/>
 </p>
 
 <p align="center">
