@@ -1,7 +1,7 @@
 # NetHide
 
 <p align="center">
-  <img src="https://i.imgur.com/XylalSZ.png"/>
+  <img src="https://i.imgur.com/XylalSZ.png" width="120"/>
 </p>
 
 <p align="center">
