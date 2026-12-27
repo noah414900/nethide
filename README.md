@@ -35,13 +35,13 @@ Modern commercial anti-tamper engines (DexGuard, Promon, Irdeto, NetEase, Tencen
 
 ## Features
 
-- **Automated TCP / TCP6 Port Cloaking:** Automatically purges listening socket lines for:
+- **Automated TCP / TCP6 / UDP / UDP6 Port Cloaking:** Structurally parses `local_address` and `rem_address` columns (matching local ports and loopback remote ports only, without breaking outbound connections to public `:8080` servers) to purge:
   - Port `27042` (`:69A2` - Frida Server default)
   - Port `23946` (`:5D8A` - IDA Pro Debugger default)
-  - Port `5555` (`:13BA` - ADB over Wi-Fi)
-  - Port `8080` (`:1F90` - HTTP Proxy)
-  - Port `8888` (`:22B8` - Burp / Charles Proxy)
-- **UNIX Domain Socket Cloaking:** Strips blacklisted IPC socket nodes matching `frida`, `magisk`, `zygisk`, `lspd`, `riru`, and `xposed`.
+  - Port `5555` (`:15B3` - ADB over Wi-Fi)
+  - Port `8080` (`:1F90` - Local HTTP Proxy)
+  - Port `8888` (`:22B8` - Local Burp / Charles Proxy)
+- **UNIX Domain Socket Cloaking:** Strips blacklisted IPC socket `Path` entries (case-insensitive) matching `frida`, `magisk`, `zygisk`, `zn_zygote`, `lspd`, `riru`, `xposed`, and `/data/adb/`.
 - **Selective Ring-0 UID Isolation:** 
   - Untrusted application UIDs (`uid >= 10000`) receive completely sanitized socket tables.
   - Root processes (`uid 0`) and core system daemons retain 100% full visibility.
@@ -126,7 +126,8 @@ adb shell 'truncate "<your_superkey>" -c "mkdir -p /data/adb/ap/kpm/nethide && c
 You can modify filtering patterns live without rebooting:
 
 ```bash
-# Add a custom port (e.g. port 9999 -> hex :270F):
+# Add a custom port (decimal or hex, e.g. 28000 / :6D60 / 0x270F):
+truncate "<your_superkey>" module ctl0 nethide "add 28000"
 truncate "<your_superkey>" module ctl0 nethide "add :270F"
 
 # Add a custom domain socket pattern:
